@@ -21,6 +21,7 @@ in
 {
   # Cursor (macOS)
   home.pointerCursor = {
+    enable = true;
     package = pkgs.apple-cursor;
     name = cursorTheme;
     size = cursorSize;

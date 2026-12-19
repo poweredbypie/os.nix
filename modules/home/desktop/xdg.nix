@@ -50,6 +50,7 @@
     {
       enable = true;
       createDirectories = true;
+      setSessionVariables = false;
       desktop = docs;
       documents = docs;
       music = media;

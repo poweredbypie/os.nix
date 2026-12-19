@@ -1,4 +1,9 @@
-{ config, lib, pkgs, ... }:
+{
+  config,
+  lib,
+  pkgs,
+  ...
+}:
 
 let
   cfg = config.pie.home.desktop.firefox;
@@ -8,11 +13,16 @@ in
     enable = lib.mkEnableOption "Whether to enable customization for Firefox.";
   };
 
-  config = lib.mkIf cfg.enable (lib.mkMerge [
-    {
-      programs.firefox.enable = true;
-    }
-    (import ./apps.nix { inherit pkgs; })
-    (import ./profile.nix { inherit pkgs; })
-  ]);
+  config = lib.mkIf cfg.enable (
+    lib.mkMerge [
+      {
+        programs.firefox = {
+          enable = true;
+          configPath = "${config.xdg.configHome}/mozilla/firefox";
+        };
+      }
+      (import ./apps.nix { inherit pkgs; })
+      (import ./profile.nix { inherit pkgs; })
+    ]
+  );
 }
