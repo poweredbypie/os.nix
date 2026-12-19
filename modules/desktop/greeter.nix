@@ -1,4 +1,9 @@
-{ config, lib, pkgs, ... }:
+{
+  config,
+  lib,
+  pkgs,
+  ...
+}:
 
 let
   cfg = config.pie.desktop.greeter;
@@ -8,8 +13,18 @@ in
     enable = lib.mkEnableOption "Whether to enable a greeter service with greetd.";
     environments = lib.mkOption {
       description = "Environments to launch from greeter.";
-      type = lib.types.listOf (lib.types.enum [ "sway-wrap" "bash" "fish" ]);
-      default = [ "sway-wrap" "bash" "fish" ];
+      type = lib.types.listOf (
+        lib.types.enum [
+          "sway-wrap"
+          "bash"
+          "fish"
+        ]
+      );
+      default = [
+        "sway-wrap"
+        "bash"
+        "fish"
+      ];
     };
   };
 
@@ -79,7 +94,7 @@ in
             swayConfig = pkgs.writeText "greet.sway" ''
               # Fix XDG portal issue
               exec dbus-update-activation-environment --systemd DISPLAY WAYLAND_DISPLAY SWAYSOCK
-              exec "${pkgs.greetd.gtkgreet}/bin/gtkgreet -l -s ${style}; swaymsg exit"
+              exec "${pkgs.gtkgreet}/bin/gtkgreet -l -s ${style}; swaymsg exit"
               bindsym Ctrl+q exec poweroff
               bindsym Ctrl+r exec reboot
             '';

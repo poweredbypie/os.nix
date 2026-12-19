@@ -24,8 +24,8 @@ in
     };
   };
 
-  config = lib.mkIf cfg.enable
-    (lib.mkMerge [
+  config = lib.mkIf cfg.enable (
+    lib.mkMerge [
       (lib.mkIf cfg.enableWifi {
         networking = {
           # Use iwd.
@@ -48,8 +48,13 @@ in
       (lib.mkIf cfg.useFastDNS {
         services.resolved = {
           enable = true;
-          fallbackDns = [ "1.1.1.1" "8.8.8.8" "8.8.4.4" ];
+          settings.Resolve.FallbackDNS = [
+            "1.1.1.1"
+            "8.8.8.8"
+            "8.8.4.4"
+          ];
         };
       })
-    ]);
+    ]
+  );
 }

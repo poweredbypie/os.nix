@@ -1,4 +1,9 @@
-{ config, lib, pkgs, ... }:
+{
+  config,
+  lib,
+  pkgs,
+  ...
+}:
 
 {
   home.packages = with pkgs; [
@@ -54,6 +59,6 @@
       publicShare = null;
       templates = null;
       # For any source code
-      extraConfig.XDG_SOURCE_DIR = "${home}/src";
+      extraConfig.SOURCE = "${home}/src";
     };
 }

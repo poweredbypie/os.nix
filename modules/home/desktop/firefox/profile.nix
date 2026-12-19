@@ -3,11 +3,15 @@
 {
   programs.firefox.profiles.pie = {
     isDefault = true;
-    bookmarks = import ./bookmarks.nix;
-    extensions = with pkgs.nur.repos.rycee.firefox-addons; [
+    bookmarks = {
+      force = true;
+      settings = import ./bookmarks.nix;
+    };
+    extensions.packages = with pkgs.nur.repos.rycee.firefox-addons; [
       adsum-notabs
       auto-tab-discard
       ublock-origin
+      bitwarden
     ];
     userChrome = builtins.readFile ./custom.css;
     settings = {

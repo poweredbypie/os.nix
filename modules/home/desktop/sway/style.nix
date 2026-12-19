@@ -7,7 +7,13 @@ let
     names = [ "monospace" ];
     size = 10.0;
   };
-  inherit (config.pie.colors) text light middle dark darkest;
+  inherit (config.pie.colors)
+    text
+    light
+    middle
+    dark
+    darkest
+    ;
   cursorTheme = "macOS-White";
   # TODO: Make this customizable
   cursorSize = 24;
@@ -33,43 +39,48 @@ in
     # Let firefox PiP show on top of other windows
     window = {
       border = 1;
-      commands = [{
-        criteria = {
-          app_id = "firefox";
-          title = "Picture-in-Picture";
-        };
-        command = "floating enable";
-      }];
+      commands = [
+        {
+          criteria = {
+            app_id = "firefox";
+            title = "Picture-in-Picture";
+          };
+          command = "floating enable";
+        }
+      ];
     };
 
     gaps.inner = 5;
 
-    bars = [{
-      inherit fonts;
+    bars = [
+      {
+        inherit fonts;
 
-      position = "top";
-      statusCommand = "while true; do ${pkgs.statxt}/bin/statxt; sleep 1; done";
+        position = "top";
+        # statusCommand = "while true; do ${pkgs.statxt}/bin/statxt; sleep 1; done";
+        statusCommand = "while true; do date; sleep 1; done";
 
-      colors = {
-        statusline = text;
-        background = darkest;
-        inactiveWorkspace = {
-          background = dark;
-          border = dark;
-          inherit text;
-        };
-        activeWorkspace = {
+        colors = {
+          statusline = text;
           background = darkest;
-          border = darkest;
-          inherit text;
+          inactiveWorkspace = {
+            background = dark;
+            border = dark;
+            inherit text;
+          };
+          activeWorkspace = {
+            background = darkest;
+            border = darkest;
+            inherit text;
+          };
+          focusedWorkspace = {
+            background = middle;
+            border = middle;
+            inherit text;
+          };
         };
-        focusedWorkspace = {
-          background = middle;
-          border = middle;
-          inherit text;
-        };
-      };
-    }];
+      }
+    ];
 
     colors = {
       focused = {

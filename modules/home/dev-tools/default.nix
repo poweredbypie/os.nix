@@ -1,4 +1,9 @@
-{ config, lib, pkgs, ... }:
+{
+  config,
+  lib,
+  pkgs,
+  ...
+}:
 
 let
   cfg = config.pie.home.dev-tools;
@@ -42,9 +47,9 @@ in
         typst
 
         # C/C++
-        clang_15
-        clang-tools_15
-        lldb_15
+        clang_20
+        llvmPackages_20.clang-tools
+        lldb_20
         gnumake
 
         # C#
@@ -52,11 +57,14 @@ in
 
         # Rust
         # Hello verbosity
-        (pkgs.rust-bin.selectLatestNightlyWith (toolchain: toolchain.default.override {
-          # rust-analyzer needs this
-          extensions = [ "rust-src" ];
-          targets = [ "x86_64-unknown-linux-musl" ];
-        }))
+        (pkgs.rust-bin.selectLatestNightlyWith (
+          toolchain:
+          toolchain.default.override {
+            # rust-analyzer needs this
+            extensions = [ "rust-src" ];
+            targets = [ "x86_64-unknown-linux-musl" ];
+          }
+        ))
 
         # TLA+
         tlaplus

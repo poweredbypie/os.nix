@@ -1,4 +1,9 @@
-{ config, lib, pkgs, ... }:
+{
+  config,
+  lib,
+  pkgs,
+  ...
+}:
 
 let
   cfg = config.pie.base;
@@ -29,7 +34,6 @@ in
     # i18n.supportedLocales = [ us au ];
     # i18n.defaultLocale = us;
     console.keyMap = "us";
-
 
     pie.base = {
       doas.enable = lib.mkDefault true;

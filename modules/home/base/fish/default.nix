@@ -1,6 +1,11 @@
 # Local environment config!
 
-{ config, lib, pkgs, ... }:
+{
+  config,
+  lib,
+  pkgs,
+  ...
+}:
 
 let
   cfg = config.pie.home.base.fish;
@@ -13,7 +18,7 @@ in
   config = lib.mkIf cfg.enable {
     home.packages = with pkgs; [
       # TODO: Move this out? Not sure where else to put it though
-      neofetch
+      fastfetch
     ];
 
     programs.fish = {

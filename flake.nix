@@ -24,9 +24,20 @@
     };
   };
 
-  outputs = { self, nixpkgs, nur, home-manager, rust-overlay, nixos-hardware, sops-nix, scalpel }:
+  outputs =
+    {
+      self,
+      nixpkgs,
+      nur,
+      home-manager,
+      rust-overlay,
+      nixos-hardware,
+      sops-nix,
+      scalpel,
+    }:
     let
-      mkSystem = name: system: extraModules:
+      mkSystem =
+        name: system: extraModules:
         nixpkgs.lib.nixosSystem {
           inherit system;
           modules = [
@@ -57,50 +68,54 @@
                 (import ./pkgs)
               ];
             }
-          ] ++ extraModules;
+          ]
+          ++ extraModules;
         };
     in
     {
-      packages.x86_64-linux.default = (import nixpkgs
-        {
+      packages.x86_64-linux.default =
+        (import nixpkgs {
           system = "x86_64-linux";
           overlays = [
             (import ./pkgs)
           ];
         }).kakoune-lsp;
       formatter.x86_64-linux = nixpkgs.legacyPackages.x86_64-linux.nixpkgs-fmt;
-      nixosConfigurations =
-        {
-          # Desktop
-          # verthe = mkSystem "verthe" "x86-64-linux" [ ];
-          # Old laptop
-          zen = mkSystem "zen" "x86-64-linux" [ ];
-          # Laptop
-          gear =
-            let
-              base = mkSystem "gear" "x86-64-linux" [
-                nixos-hardware.nixosModules.framework-11th-gen-intel
-              ];
-            in
-            base.extendModules {
-              modules = [
-                scalpel.nixosModules.scalpel
-                ./sys/gear/scalpel.nix
-              ];
-              specialArgs = { prev = base; };
+      nixosConfigurations = {
+        # Desktop
+        # verthe = mkSystem "verthe" "x86-64-linux" [ ];
+        # Old laptop
+        zen = mkSystem "zen" "x86-64-linux" [ ];
+        # Laptop
+        gear =
+          let
+            base = mkSystem "gear" "x86-64-linux" [
+              nixos-hardware.nixosModules.framework-11th-gen-intel
+            ];
+          in
+          base.extendModules {
+            modules = [
+              scalpel.nixosModules.scalpel
+              ./sys/gear/scalpel.nix
+            ];
+            specialArgs = {
+              prev = base;
             };
-          beep = mkSystem "beep" "x86-64-linux" [ ];
-          cobble =
-            let
-              base = mkSystem "cobble" "x86-64-linux" [ ];
-            in
-            base.extendModules {
-              modules = [
-                scalpel.nixosModules.scalpel
-                ./sys/cobble/scalpel.nix
-              ];
-              specialArgs = { prev = base; };
+          };
+        beep = mkSystem "beep" "x86-64-linux" [ ];
+        cobble =
+          let
+            base = mkSystem "cobble" "x86-64-linux" [ ];
+          in
+          base.extendModules {
+            modules = [
+              scalpel.nixosModules.scalpel
+              ./sys/cobble/scalpel.nix
+            ];
+            specialArgs = {
+              prev = base;
             };
-        };
+          };
+      };
     };
 }

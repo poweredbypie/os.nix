@@ -3,9 +3,11 @@
 {
   services.mako = {
     enable = true;
-    anchor = "bottom-left";
-    defaultTimeout = 3000;
-    backgroundColor = config.pie.colors.darkest;
-    borderColor = config.pie.colors.darkest;
+    settings = {
+      anchor = "bottom-left";
+      default-timeout = 3000;
+      background-color = config.pie.colors.darkest;
+      border-color = config.pie.colors.darkest;
+    };
   };
 }

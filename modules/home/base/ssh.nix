@@ -7,6 +7,7 @@
     in
     {
       enable = true;
+      enableDefaultConfig = false;
       includes = lib.optional config.pie.secrets.hasIRLKey config.sops.secrets.ssh-irl.path;
       matchBlocks = {
         "*" = {

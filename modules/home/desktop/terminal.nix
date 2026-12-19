@@ -15,6 +15,7 @@
         blink_interval = 500;
         blink_timeout = 0;
       };
+      env.TERM = "xterm-256color";
       keyboard.bindings = [
         # Bind Ctrl+Backspace to Ctrl+W (VSCode habit)
         {

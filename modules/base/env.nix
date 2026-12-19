@@ -1,6 +1,11 @@
 # Global environment config.
 
-{ config, lib, pkgs, ... }:
+{
+  config,
+  lib,
+  pkgs,
+  ...
+}:
 
 let
   cfg = config.pie.base.env;
@@ -22,6 +27,7 @@ in
         file
         # This is required for nixos-rebuild with flakes.
         gitMinimal
+        android-tools
       ];
     };
   };
