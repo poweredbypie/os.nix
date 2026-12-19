@@ -25,11 +25,12 @@ in
         # System-specific secrets
         (lib.mkIf cfg.hasWireguard {
           "wireguard/key" = { };
+          "wireguard/psk" = { };
         })
         # Shared secrets
         {
-          # beagle's Wireguard endpoint
-          "wireguard/ips/beagle" = { inherit sopsFile; };
+          # spp's Wireguard endpoint
+          "wireguard/ips/spp" = { inherit sopsFile; };
           git-irl = {
             format = "binary";
             sopsFile = ./git-irl;
@@ -48,10 +49,6 @@ in
         (sshPubKey "verthe" "pie")
         (sshPubKey "cobble" "pie")
         {
-          cyber-vpn = {
-            format = "binary";
-            sopsFile = ./cyber-vpn;
-          };
           htb-vpn = {
             format = "binary";
             sopsFile = ./htb-vpn;
